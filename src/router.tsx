@@ -39,6 +39,7 @@ import NFTs from "./components/pages/services/NFTs";
 import Stock from "./components/pages/services/Stock";
 import Forex from "./components/pages/services/Forex";
 import NotFoundPage from "./NotFound";
+import PrivacyPolicy from "./components/pages/privacy";
 
 const router = createBrowserRouter([
     {
@@ -140,6 +141,14 @@ const router = createBrowserRouter([
         ),
     },
     {
+        path: '/privacy-policy',
+        element: (
+            <Layout>
+                <PrivacyPolicy />
+            </Layout>
+        ),
+    },
+    {
         path: '/login',
         element: <Login />,
     },
@@ -217,9 +226,9 @@ const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/user-profile',
-                element: <UpdateUserProfile/>
+                element: <UpdateUserProfile />
             },
-                { path: '*', element: <NotFoundPage /> },
+            { path: '*', element: <NotFoundPage /> },
 
         ]
     },
@@ -229,23 +238,23 @@ const router = createBrowserRouter([
     },
     {
         path: '/admin-dashboard',
-        element: <AdminDashboard/>,
+        element: <AdminDashboard />,
         children: [
             {
                 path: '',
-                element: <AdminOverview/>
+                element: <AdminOverview />
             },
             {
                 path: '/admin-dashboard/alltransaction',
-                element: <AdminTransactionHistory/>
+                element: <AdminTransactionHistory />
             },
             {
                 path: '/admin-dashboard/alluser',
-                element: <AllUser/>
+                element: <AllUser />
             },
             {
                 path: '/admin-dashboard/manage-user/:id',
-                element : <ManageUser/>
+                element: <ManageUser />
             },
             { path: '*', element: <NotFoundPage /> },
 
@@ -253,7 +262,7 @@ const router = createBrowserRouter([
     },
     {
         path: '*',
-        element: <NotFoundPage/>
+        element: <NotFoundPage />
     }
 ]);
 

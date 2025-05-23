@@ -18,17 +18,13 @@ const Contact: React.FC = () => {
                     className="w-[60%] bg-[#364a637b] p-[80px] flex flex-col items-center justify-center rounded-[10px] relative max-[650px]:w-[100%]">
                     <div className="w-[100%] flex items-center flex-col justify-center">
                         <h1 className="text-[60px] w-[90%] text-white font-bold max-w-[1000px] text-center max-[650px]:text-[40px]">
-                        Contact Us
+                            Contact Us
                         </h1>
-                        {/* <h1 className="text-[60px] w-[90%] text-white font-bold max-w-[1000px] text-center max-[650px]:text-[40px]">
-                            InvestifyEdge
-                        </h1> */}
                         <p className='text-white text-center'>Do you have any queries or suggestions? Please contact us about all enquiries including membership and volunteer work using the form below.</p>
                     </div>
                 </motion.div>
             </div>
             <section className="container mx-auto mt-12 flex items-center justify-between max-[650px]:flex-col max-[650px]:gap-[20px] ">
-                {/* Text and Info Section */}
                 <div className="w-1/2 max-[650px]:w-full max-[650px]:p-[20px]">
                     <p className='font-light text-[16px]'>Let's Talk</p>
                     <h1 className="text-5xl font-bold mb-4">Get in Touch.</h1>
@@ -38,7 +34,7 @@ const Contact: React.FC = () => {
                     <div className="space-y-4 max-[650px]:w-full" >
                         <div className="flex items-center gap-[10px]">
                             <span className='w-[40px] h-[40px] rounded-full bg-[#364a63] flex items-center justify-center '>
-                                <FaLocationDot  className='text-white text-[20px]'/>
+                                <FaLocationDot className='text-white text-[20px]' />
                             </span>
                             <span className="material-icons text-lg mr-2">
                                 <p className='text-[20px] font-semibold'>Head Office:</p>
@@ -46,27 +42,26 @@ const Contact: React.FC = () => {
                             </span>
                         </div>
                         <div className="flex items-center gap-[10px]">
-                        <span className='w-[40px] h-[40px] rounded-full bg-[#364a63] flex items-center justify-center '>
-                                <FaEnvelope  className='text-white text-[20px]'/>
+                            <span className='w-[40px] h-[40px] rounded-full bg-[#364a63] flex items-center justify-center '>
+                                <FaEnvelope className='text-white text-[20px]' />
                             </span>
                             <span className="material-icons text-lg mr-2">
                                 <p className='text-[20px] font-semibold'>Email Us:</p>
-                                <p>theInvestifyEdge@gmail.com</p>
-                            </span>                            
+                                <p>cryptexionhq@gmail.com</p>
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                {/* Image Section */}
                 <div className="w-1/2 max-[650px]:w-full">
                     <img
-                        src="/customer.jpg" // Update this with the actual image path
+                        src="/customer.jpg"
                         alt="Customer support"
                         className="w-full h-auto rounded-md shadow-lg"
                     />
                 </div>
             </section>
-            <Value/>
+            <Value />
         </div>
 
     );

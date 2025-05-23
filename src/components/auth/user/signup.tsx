@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useMutation } from 'react-query';
 import { userSignup } from "../../../api/mutation";
 import toast from "react-hot-toast";
@@ -9,6 +9,7 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const CreateAccount = () => {
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
@@ -17,6 +18,14 @@ const CreateAccount = () => {
     const [referralCode, setReferralCode] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('')
     const [showPassword, setShowPassword] = useState(false);
+
+    useEffect(() => {
+        const queryParams = new URLSearchParams(location.search);
+        const ref = queryParams.get("ref");
+        if (ref) {
+            setReferralCode(ref);
+        }
+    }, [location.search]);
 
     const { mutate, isLoading } = useMutation(userSignup, {
         onSuccess: async () => {
@@ -45,13 +54,13 @@ const CreateAccount = () => {
     };
 
     return (
-        <div className="w-full h-[] flex items-center justify-center bg-[#364a63] overflow-scroll flex-col gap-[10px]">
-            <img src="/BigLogo.png" alt="" className='w-[250px] max-[650px]:w-[200px] mt-[20px]' />
-            <div className="w-[40%] p-[20px] bg-white flex justify-center items-center flex-col max-[650px]:w-[100%] gap-4 mb-[20px]">
+        <div className="w-full h-[] flex items-center justify-center bg-black overflow-scroll flex-col gap-[10px]">
+            <img src="/whitecrytexion.png" alt="" className='w-[250px] max-[650px]:w-[200px] mt-[20px]' />
+            <div className="w-[40%] p-[20px] bg-white flex justify-center items-center flex-col max-[650px]:w-[95%] gap-4 mb-[20px]">
 
                 <span className="w-[100%] flex flex-col gap-[10px]">
                     <p className="text-[26px]">Become a Member</p>
-                    <p className="text-[16px]">Complete the form to become a investifyEdge  member</p>
+                    <p className="text-[16px]">Complete the form to become a Cryptexion  member</p>
                 </span>
                 <form className="w-[100%] flex flex-col gap-[10px]" onSubmit={handleSubmit}>
                     <span className="w-[100%] flex flex-col gap-[10px]">

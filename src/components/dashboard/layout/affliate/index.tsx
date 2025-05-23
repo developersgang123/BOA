@@ -26,7 +26,7 @@ const Affliate = () => {
       const formattedData = data.data.data.map((referral: any) => ({
         "Client Name": `${referral.first_name} ${referral.last_name}`,
         "Ref Code": "Level 1",
-        Parent: referral.referral_code || "Unknown", 
+        Parent: referral.referral_code || "Unknown",
         "Client Status": referral.isVerified ? "Active" : "Not Active",
         "Date Registered": new Date(referral.createdAt).toLocaleDateString(),
       }));
@@ -61,7 +61,7 @@ const Affliate = () => {
         </span>
         <p className="text-[32px] text-[#364a63]">Referral</p>
         <p className="w-[60%] leading-normal text-[#8492A6] max-[650px]:w-[100%]">
-          Grow your InvestifyEdge network by inviting your friends and family to join you.
+          Grow your Cryptexion network by inviting your friends and family to join you.
         </p>
 
         <Table columns={columns} data={allReferral} />

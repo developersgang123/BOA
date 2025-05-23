@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { HiMenuAlt2 } from "react-icons/hi";
-import { IoMdArrowDropdown, IoMdArrowDropup } from "react-icons/io"; // Icons for dropdown arrow
+import { IoMdArrowDropdown, IoMdArrowDropup } from "react-icons/io";
 import { useNavigate } from 'react-router-dom';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false); // State for dropdown in header
-  const [showSideBar, setShowSideBar] = useState(false); // Sidebar toggle state
-  const [isSidebarServiceOpen, setIsSidebarServiceOpen] = useState(false); // Sidebar service dropdown state
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [showSideBar, setShowSideBar] = useState(false);
+  const [isSidebarServiceOpen, setIsSidebarServiceOpen] = useState(false);
   const navigate = useNavigate()
   useEffect(() => {
     const handleScroll = () => {
@@ -24,37 +24,32 @@ const Header = () => {
     };
   }, []);
 
-  // Toggle header dropdown
   const handleDropdownHover = (isOpen: boolean) => {
     setIsDropdownOpen(isOpen);
   };
 
-  // Toggle sidebar visibility
   const toggleSidebar = () => {
     setShowSideBar(!showSideBar);
   };
 
-  // Toggle sidebar services dropdown
   const toggleSidebarService = () => {
     setIsSidebarServiceOpen(!isSidebarServiceOpen);
   };
 
   return (
     <div>
-      {/* Header */}
       <div
-        className={`w-[100%] h-[10vh] flex justify-center fixed top-0 z-50 transition-colors duration-300 ${isScrolled ? 'bg-[#111D29]' : 'bg-transparent'
+        className={`w-[100%] h-[10vh] flex justify-center fixed top-0 z-50 transition-colors duration-300 ${isScrolled ? 'bg-black' : 'bg-transparent'
           }`}
       >
         <div className="w-[90%] h-full flex items-center justify-between">
           <span className="w-[30%] h-[100%] flex items-center max-[650px]:w-[50%]">
-            <img src="/BigLogo.png" alt="" className='w-[250px] max-[650px]:w-[300px]' />
+            <img src="/whitecrytexion.png" alt="" className='w-[250px] max-[650px]:w-[300px]' />
           </span>
           <span className="w-[70%] flex gap-[70px] items-center text-white text-[14px] max-[650px]:hidden">
             <p className="cursor-pointer hover:text-[#364a63]" onClick={() => navigate('/')}>Home</p>
-            <p className="cursor-pointer hover:text-[#364a63]"  onClick={() => navigate('/company')}>Company</p>
+            <p className="cursor-pointer hover:text-[#364a63]" onClick={() => navigate('/company')}>Company</p>
 
-            {/* Dropdown */}
             <div
               className="relative"
               onMouseEnter={() => handleDropdownHover(true)}
@@ -81,21 +76,17 @@ const Header = () => {
               Login
             </button>
           </span>
-
-          {/* Menu Icon for smaller screens */}
           <span className='hidden max-[650px]:flex'>
             <HiMenuAlt2 className='text-[30px] text-white cursor-pointer' onClick={toggleSidebar} />
           </span>
         </div>
       </div>
 
-      {/* Sidebar */}
       <div className={`fixed top-0 left-0 h-full bg-[#111D29] w-[250px] z-50 transform transition-transform duration-300 ${showSideBar ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex flex-col text-white p-4">
           <p className="mb-4 cursor-pointer hover:text-[#364a63]" onClick={() => navigate('/')}>Home</p>
           <p className="mb-4 cursor-pointer hover:text-[#364a63]" onClick={() => navigate('/company')}>Company</p>
 
-          {/* Sidebar Services with dropdown */}
           <div className="mb-4 cursor-pointer hover:text-[#364a63]" onClick={toggleSidebarService}>
             <div className="flex justify-between items-center">
               <p>Services</p>

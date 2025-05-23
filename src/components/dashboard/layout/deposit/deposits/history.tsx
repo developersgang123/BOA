@@ -15,7 +15,7 @@ const DepositHistory = () => {
         "Payment Method",
         "Status",
         "Date",
-      ];
+    ];
 
     const { data, isLoading, isError } = useQuery(['getDepositsHistory'], getDepositsHistory, {
     });
@@ -51,9 +51,9 @@ const DepositHistory = () => {
                 </span>
                 <p className="text-[32px] text-[#364a63]">Deposit History</p>
                 <p className="w-[60%] leading-normal text-[#8492A6] max-[650px]:w-[100%]">
-                    View your InvestifyEdge Deposit history here
+                    View your Cryptexion Deposit history here
                 </p>
-                <Table columns={columns} data={formattedData} rowsPerPage={5}/>
+                <Table columns={columns} data={formattedData} rowsPerPage={5} />
             </div>
         </div>
     );

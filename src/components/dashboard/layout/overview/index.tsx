@@ -20,7 +20,6 @@ const Overview = () => {
 
         },
     });
-    // console.log(data)
     const firstName = data?.data?.data?.first_name
     const total_balance = data?.data?.data?.total_balance || 0;
     const withdrawable_balance = data?.data?.data?.withdrawable_balance || 0;
@@ -29,7 +28,7 @@ const Overview = () => {
 
     const referral_code = data?.data?.data?.referral_code
 
-    const referralLink = `https://investifyedge.com/${referral_code}`;
+    const referralLink = `https://cryptexion.com/signup?ref=${referral_code}`;
 
     const copyToClipboard = () => {
         navigator.clipboard.writeText(referralLink).then(() => {
@@ -111,10 +110,10 @@ const Overview = () => {
             </div>
             <div className="w-[95%] mt-[30px] mb-[20px] flex flex-col gap-[10px]">
                 <p className="text-[20px] text-[#364a63] text-bold max-[650px]:text-[16px]">
-                    Invite members to InvestifyEdge and earn more
+                    Invite members to Cryptexion and earn more
                 </p>
                 < p className=" max-[650px]:text-[14px]">
-                    Your unique link you can use to invite more members to join you on InvestifyEdge. Click the button below to copy.
+                    Your unique link you can use to invite more members to join you on Cryptexion. Click the button below to copy.
                 </p>
                 <div className="w-full flex flex-col gap-2">
                     <p>

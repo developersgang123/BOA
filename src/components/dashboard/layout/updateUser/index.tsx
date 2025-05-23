@@ -34,15 +34,7 @@ const UpdateUserProfile = () => {
                         />
                     </span>
                     <span className="w-[100%] flex flex-col gap-[10px]">
-                        <label></label>
-                        <input
-                            type="password"
-                            className="w-[90%] h-[50px] border border-[lightgray] p-[10px] rounded-[6px] outline-none"
-                            required
-                        />
-                    </span>
-                    <span className="w-[100%] flex flex-col gap-[10px]">
-                        <label>Confirm New Password</label>
+                        <label>Create New Password</label>
                         <input
                             type="password"
                             className="w-[90%] h-[50px] border border-[lightgray] p-[10px] rounded-[6px] outline-none"

@@ -2,7 +2,7 @@ import workSpace from '../../../assets/workplace.jpg'
 import { motion } from "framer-motion";
 const AirDropBanner = () => {
     return (
-        <div >
+        <div className='bg-black' >
             <motion.div
                 initial={{ x: -100, opacity: 0 }}
                 whileInView={{ x: 0, opacity: 1 }}
@@ -18,7 +18,7 @@ const AirDropBanner = () => {
                 </div>
             </motion.div>
             <div className='w-full flex items-center justify-center'>
-                <div className='w-[60%] p-[40px] bg-white shadow-lg flex flex-col items-center justify-center gap-3 max-[650px]:w-full '>
+                <div className='w-[60%] p-[40px] bg-black shadow-lg flex flex-col items-center justify-center gap-3 max-[650px]:w-full '>
                     <p className="text-[14px] font-light">Overview</p>
                     <p className="text-[50px] max-[650px]:text-[30px]">Start a Good Plan</p>
                     <p className='text-[14px] max-[650px]:text-center'>Think about what you want, make the best out of it by starting with us today. we are always available to make the right choice for you.</p>

@@ -18,7 +18,7 @@ const CareerSection: React.FC = () => {
                             Join
                         </h1>
                         <h1 className="text-[60px] w-[90%] text-white font-bold max-w-[1000px] text-center max-[650px]:text-[40px] max-[650px]:w-full">
-                            InvestifyEdge
+                            Cryptexion
                         </h1>
                         <p className='text-white text-center max-[650px]:w-full'>Help us build the future by empowering everyday people to generate income and control their wealth</p>
                     </div>
@@ -27,9 +27,9 @@ const CareerSection: React.FC = () => {
             <section className="container mx-auto mt-[50px] mb-[50px] flex items-center justify-between max-[650px]:w-full max-[650px]:flex-col">
                 <div className="w-1/2 max-[650px]:w-full p-[20px]">
                     <p className='text-[14px] text-black '>Work With Us</p>
-                    <h1 className="text-[40px] font-bold mb-6">Become a investifyEdge  staff</h1>
+                    <h1 className="text-[40px] font-bold mb-6">Become a Cryptexion  staff</h1>
                     <p className="text-[14px] mb-6">
-                        At investifyEdge , each of us is a captain of our spaceship and free to come up
+                        At Cryptexion , each of us is a captain of our spaceship and free to come up
                         with new ideas to improve our journey. We’re empowered to make decisions for
                         ourselves, for our team, and even for our leaders in order to innovate and build trust.
                         Join us in our mission to give our customers greater choice, independence, and opportunity.
@@ -39,9 +39,6 @@ const CareerSection: React.FC = () => {
                         you’ll hear from us regarding next steps. If you don’t move forward in the process at this time,
                         there are always other opportunities!
                     </p>
-                    <button className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 transition duration-300">
-                        Submit Resume
-                    </button>
                 </div>
 
                 {/* Image Section */}
@@ -53,7 +50,7 @@ const CareerSection: React.FC = () => {
                     />
                 </div>
             </section>
-            <Value/>
+            <Value />
         </>
 
     );

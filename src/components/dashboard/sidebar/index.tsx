@@ -2,7 +2,7 @@ import { RiDashboardFill } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
 import { HiMiniUserGroup } from "react-icons/hi2";
 import { BiLogOut } from "react-icons/bi";
-import { FaLock, FaUser } from "react-icons/fa";
+import { FaLock } from "react-icons/fa";
 import { FiSettings } from "react-icons/fi";
 
 interface SideBarProps {
@@ -60,10 +60,10 @@ const SideBar: React.FC<SideBarProps> = ({ setShowSidebar }) => {
                     </div>
                     <div className="w-full h-[80%] flex flex-col items-center gap-[25px]">
                         <p className="w-[90%] text-[13px] text-white">SETTINGS</p>
-                        <span className="flex items-center gap-2 w-[90%] text-[#6e82a5] cursor-pointer hover:text-white" onClick={() => handleNavigation('/dashboard/user-profile')}>
+                        {/* <span className="flex items-center gap-2 w-[90%] text-[#6e82a5] cursor-pointer hover:text-white" onClick={() => handleNavigation('/dashboard/user-profile')}>
                             <FaUser />
                             <p>Profile</p>
-                        </span>
+                        </span> */}
                         <span className="flex items-center gap-2 w-[90%] text-[#6e82a5] cursor-pointer hover:text-white" onClick={() => handleNavigation('/dashboard/update-wallet')}>
                             <FiSettings />
                             <p>Withdrawal Gateway</p>

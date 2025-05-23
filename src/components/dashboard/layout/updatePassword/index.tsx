@@ -17,7 +17,6 @@ const UpdatePassword = () => {
     const [newPassword, setNewPassword] = useState('');
     const [confirmNewPassword, setConfirmNewPassword] = useState('');
 
-    // Define mutation
     const { mutate, isLoading } = useMutation((data: PasswordUpdateData) => userUpdatePassword(data.old_password, data.new_password), {
         onSuccess: (data: IResponseData) => {
             toast.success(data?.data?.message);

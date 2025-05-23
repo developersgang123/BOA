@@ -36,7 +36,7 @@ const Verify = () => {
 
     return (
         <div className="w-full flex justify-center items-center min-h-screen bg-gray-100">
-            <div className="w-[30%] h-[60vh] bg-white flex justify-center items-center flex-col max-[650px]:w-full p-5 shadow-lg">
+            <div className="w-[30%] h-[60vh] bg-white flex justify-center items-center flex-col max-[650px]:w-[95%] p-5 shadow-lg">
                 <h2 className="font-semibold text-[20px] mb-4">Verify your account</h2>
                 <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4">
                     <div className="flex flex-col gap-2">
