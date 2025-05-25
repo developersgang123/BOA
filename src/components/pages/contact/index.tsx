@@ -47,7 +47,7 @@ const Contact: React.FC = () => {
                             </span>
                             <span className="material-icons text-lg mr-2">
                                 <p className='text-[20px] font-semibold'>Email Us:</p>
-                                <p>cryptexionhq@gmail.com</p>
+                                <p>QuantumTradehq@gmail.com</p>
                             </span>
                         </div>
                     </div>

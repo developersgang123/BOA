@@ -60,7 +60,7 @@ const CreateAccount = () => {
 
                 <span className="w-[100%] flex flex-col gap-[10px]">
                     <p className="text-[26px]">Become a Member</p>
-                    <p className="text-[16px]">Complete the form to become a Cryptexion  member</p>
+                    <p className="text-[16px]">Complete the form to become a QuantumTrade  member</p>
                 </span>
                 <form className="w-[100%] flex flex-col gap-[10px]" onSubmit={handleSubmit}>
                     <span className="w-[100%] flex flex-col gap-[10px]">

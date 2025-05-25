@@ -28,7 +28,7 @@ const Overview = () => {
 
     const referral_code = data?.data?.data?.referral_code
 
-    const referralLink = `https://cryptexion.com/signup?ref=${referral_code}`;
+    const referralLink = `https://QuantumTrade.com/signup?ref=${referral_code}`;
 
     const copyToClipboard = () => {
         navigator.clipboard.writeText(referralLink).then(() => {
@@ -110,10 +110,10 @@ const Overview = () => {
             </div>
             <div className="w-[95%] mt-[30px] mb-[20px] flex flex-col gap-[10px]">
                 <p className="text-[20px] text-[#364a63] text-bold max-[650px]:text-[16px]">
-                    Invite members to Cryptexion and earn more
+                    Invite members to QuantumTrade and earn more
                 </p>
                 < p className=" max-[650px]:text-[14px]">
-                    Your unique link you can use to invite more members to join you on Cryptexion. Click the button below to copy.
+                    Your unique link you can use to invite more members to join you on QuantumTrade. Click the button below to copy.
                 </p>
                 <div className="w-full flex flex-col gap-2">
                     <p>

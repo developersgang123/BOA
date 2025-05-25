@@ -33,7 +33,7 @@ const RealEstates = () => {
                             Real Estate
                         </h1>
                         <p className='text-white text-center max-[650px]:w-full'>
-                            You can now invest in real estate and own physical properties with Cryptexion
+                            You can now invest in real estate and own physical properties with QuantumTrade
                         </p>
                     </div>
                 </motion.div>
@@ -48,7 +48,7 @@ const RealEstates = () => {
                     </p>
                     <p className="text-[16px] mb-6">
 
-                        Real estate is an asset form with liquidity relative to other investments, it is also capital intensive and is highly cash flow dependent. If these factors are not well understood and managed by the investor, real estate becomes a risky investment. This is why investing with Cryptexion is the best option, we don't only make real estate investment cost effective, every risk involved is also curtailed leaving you with guaranteed profits.
+                        Real estate is an asset form with liquidity relative to other investments, it is also capital intensive and is highly cash flow dependent. If these factors are not well understood and managed by the investor, real estate becomes a risky investment. This is why investing with QuantumTrade is the best option, we don't only make real estate investment cost effective, every risk involved is also curtailed leaving you with guaranteed profits.
                     </p>
                     <button className="bg-[#354f5b] text-white px-6 py-3 rounded-full transition duration-300" onClick={() => navigate('/signup')}>
                         Start Membership now

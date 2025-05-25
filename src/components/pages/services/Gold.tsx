@@ -34,7 +34,7 @@ const Retirement = () => {
                             Gold
                         </h1>
                         <p className='text-white text-center max-[650px]:w-full'>
-                            The technicals and intensive capital required to begin an investment in Gold is no longer necessary with Cryptexion.
+                            The technicals and intensive capital required to begin an investment in Gold is no longer necessary with QuantumTrade.
                         </p>
                     </div>
                 </motion.div>
@@ -48,7 +48,7 @@ const Retirement = () => {
                         Of all the precious metals, gold is the most popular as an investment. Investors generally buy gold as a way of diversifying their portfolio, especially through the use of futures contracts and derivatives.
                     </p>
                     <p className="text-[16px] mb-6">
-                        The gold market is subject to speculation and volatility as are other markets. Compared to other precious metals used for investment, gold has been the most effective safe haven across a number of countries. Gold is a commodity that trades based on supply and demand. The interplay between supply and demand ultimately determines what the spot price of gold is at any given time. At Cryptexion we guide you through the whole investment process from a beginner to an expert level.
+                        The gold market is subject to speculation and volatility as are other markets. Compared to other precious metals used for investment, gold has been the most effective safe haven across a number of countries. Gold is a commodity that trades based on supply and demand. The interplay between supply and demand ultimately determines what the spot price of gold is at any given time. At QuantumTrade we guide you through the whole investment process from a beginner to an expert level.
                     </p>
                     <button
                         className="bg-[#354f5b] text-white px-6 py-3 rounded-full transition duration-300"

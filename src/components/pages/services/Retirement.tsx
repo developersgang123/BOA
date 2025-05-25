@@ -44,7 +44,7 @@ const Retirement = () => {
                     <h1 className="text-[40px] font-bold mb-6">Start Now To Secure Your Future</h1>
                     <p className="text-[16px] mb-6">This include the financial strategies of saving, investment, and ultimately distribution of money meant to sustain one's self during retirement.</p>
                     <p className="text-[16px] mb-6">
-                        The emphasis one puts on retirement planning changes throughout different life stages. Early in a person's working life, retirement planning is about setting aside enough money for retirement. During the middle of your career, it might also include setting specific income or asset targets and taking the steps to achieve them. Once you reach retirement age, you go from accumulating assets to what planners call the distribution phase. You’re no longer paying in; instead, your decades of saving with Cryptexion are paying out.
+                        The emphasis one puts on retirement planning changes throughout different life stages. Early in a person's working life, retirement planning is about setting aside enough money for retirement. During the middle of your career, it might also include setting specific income or asset targets and taking the steps to achieve them. Once you reach retirement age, you go from accumulating assets to what planners call the distribution phase. You’re no longer paying in; instead, your decades of saving with QuantumTrade are paying out.
                     </p>
                     <button className="bg-[#354f5b] text-white px-6 py-3 rounded-full transition duration-300" onClick={() => navigate('/signup')}>
                         Start Membership now

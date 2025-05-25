@@ -8,7 +8,7 @@ const WhyChooseUs = () => {
                 <p className="text-[14px] font-light text-[#264653]">Why Choose Us</p>
                 <p className="text-[50px] text-center font-bold text-[#264653] max-[650px]:text-[40px]">Smart Investing with Smart Ideas</p>
                 <p className="text-[15px] font-light text-center text-[#264653]">
-                    Cryptexion have a unique approach to income generation. We build <br />
+                    QuantumTrade have a unique approach to income generation. We build <br />
                     innovative wealth creation products.
                 </p>
             </div>

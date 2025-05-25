@@ -22,12 +22,11 @@ const RealEstate = () => {
     const [selectedMethod, setSelectedMethod] = useState<PaymentMethod | null>(null);
     const [selectedPlan, setSelectedPlan] = useState<InvestmentPlan | null>(null);
 
-   const paymentMethods: PaymentMethod[] = [
-       { name: 'BITCOIN', img: '/bit.png', address: 'bc1q9h792w9e53tda85zzfr9qh8sdnu9q6zccptfj6' },
-       { name: 'DOGECOIN', img: '/dogecoin.jpeg', address: 'DKPVGJDTtorF5k98eAZyvxnTgp87zCmWic' },
-       { name: 'XRP', img: '/xrp.png', address: 'ru1q2W729V5xcZGwbAK2wD663EFjDr5bv' },
-       { name: 'SOLANA', img: '/sol.jpeg', address: 'EQzDFKH34W8w1fjSGCwhJeDYwhsSBfCYR3JXCThv1ovu' }
-     ];
+    const paymentMethods: PaymentMethod[] = [
+        { name: 'BITCOIN', img: '/bit.png', address: 'bc1q9h792w9e53tda85zzfr9qh8sdnu9q6zccptfj6' },
+        { name: 'ETHERIUM', img: '/dogecoin.jpeg', address: '0x281b71C7C6AEc3447B55FA44B2cC366E6dFD369F' },
+        { name: 'USDT', img: '/xrp.png', address: '0x281b71C7C6AEc3447B55FA44B2cC366E6dFD369F' },
+    ];
 
     const plans: InvestmentPlan[] = [
         { name: 'BASIC', minAmount: 1000, maxAmount: 10000, percentage: '50' },
@@ -48,19 +47,19 @@ const RealEstate = () => {
 
     const handleProceedClick = () => {
         if (selectedPlan && amount) {
-            const amountValue = parseFloat(amount); 
+            const amountValue = parseFloat(amount);
             if (amountValue < selectedPlan.minAmount || amountValue > selectedPlan.maxAmount) {
                 toast.error(`Please enter an amount between ${selectedPlan.minAmount} and ${selectedPlan.maxAmount} for the ${selectedPlan.name} plan.`);
-                return; 
+                return;
             }
         }
-    
+
         if (selectedMethod && selectedPlan && amount) {
             navigate('/dashboard/deposit-details', {
-                state: { 
-                    method: selectedMethod, 
-                    plan: selectedPlan, 
-                    amount,  
+                state: {
+                    method: selectedMethod,
+                    plan: selectedPlan,
+                    amount,
                     percentage: selectedPlan.percentage
                 }
             });
@@ -92,11 +91,11 @@ const RealEstate = () => {
                                 onClick={() => handlePlanClick(plan)}
                             >
                                 <span className="flex items-center gap-[5px]">
-                                    <input 
-                                        type="radio" 
-                                        name="plan" 
+                                    <input
+                                        type="radio"
+                                        name="plan"
                                         checked={selectedPlan?.name === plan.name}
-                                        readOnly 
+                                        readOnly
                                     />
                                     <p className="text-[#8492a6]">{plan.name}</p>
                                 </span>

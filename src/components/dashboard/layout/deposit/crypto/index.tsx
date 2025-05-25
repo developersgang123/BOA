@@ -22,15 +22,14 @@ const Crypto = () => {
     const [selectedMethod, setSelectedMethod] = useState<PaymentMethod | null>(null);
     const [selectedPlan, setSelectedPlan] = useState<InvestmentPlan | null>(null);
 
-   const paymentMethods: PaymentMethod[] = [
-       { name: 'BITCOIN', img: '/bit.png', address: 'bc1q9h792w9e53tda85zzfr9qh8sdnu9q6zccptfj6' },
-       { name: 'DOGECOIN', img: '/dogecoin.jpeg', address: 'DKPVGJDTtorF5k98eAZyvxnTgp87zCmWic' },
-       { name: 'XRP', img: '/xrp.png', address: 'ru1q2W729V5xcZGwbAK2wD663EFjDr5bv' },
-       { name: 'SOLANA', img: '/sol.jpeg', address: 'EQzDFKH34W8w1fjSGCwhJeDYwhsSBfCYR3JXCThv1ovu' }
-     ];
+    const paymentMethods: PaymentMethod[] = [
+        { name: 'BITCOIN', img: '/bit.png', address: 'bc1q9h792w9e53tda85zzfr9qh8sdnu9q6zccptfj6' },
+        { name: 'ETHERIUM', img: '/dogecoin.jpeg', address: '0x281b71C7C6AEc3447B55FA44B2cC366E6dFD369F' },
+        { name: 'USDT', img: '/xrp.png', address: '0x281b71C7C6AEc3447B55FA44B2cC366E6dFD369F' },
+    ];
 
     const plans: InvestmentPlan[] = [
-        { name: 'BASIC', minAmount: 1000,maxAmount: 9999,percentage: '50' },
+        { name: 'BASIC', minAmount: 1000, maxAmount: 9999, percentage: '50' },
         { name: 'PLATINUM', minAmount: 10000, maxAmount: 49999, percentage: '150' },
         { name: 'SILVER', minAmount: 50000, maxAmount: 99999, percentage: '300' },
         { name: 'GOLD', minAmount: 100000, maxAmount: 5000000, percentage: '400' }
@@ -54,13 +53,13 @@ const Crypto = () => {
                 return; // Stop the function if validation fails
             }
         }
-    
+
         if (selectedMethod && selectedPlan && amount) {
             navigate('/dashboard/deposit-details', {
-                state: { 
-                    method: selectedMethod, 
-                    plan: selectedPlan, 
-                    amount,  
+                state: {
+                    method: selectedMethod,
+                    plan: selectedPlan,
+                    amount,
                     percentage: selectedPlan.percentage
                 }
             });
@@ -68,7 +67,7 @@ const Crypto = () => {
             alert('Please select a plan, a payment method, and enter an amount.');
         }
     };
-    
+
 
     return (
         <div className="w-full flex items-center justify-center mt-[30px]">
