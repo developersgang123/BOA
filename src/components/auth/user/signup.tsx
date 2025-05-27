@@ -54,8 +54,8 @@ const CreateAccount = () => {
     };
 
     return (
-        <div className="w-full h-[] flex items-center justify-center bg-black overflow-scroll flex-col gap-[10px]">
-            <img src="/whitecrytexion.png" alt="" className='w-[250px] max-[650px]:w-[200px] mt-[20px]' />
+        <div className="w-full h-[] flex items-center justify-center bg-gray-500 overflow-scroll flex-col gap-[10px]">
+            <img src="/quantum.png" alt="" className='w-[250px] max-[650px]:w-[200px] mt-[20px]' />
             <div className="w-[40%] p-[20px] bg-white flex justify-center items-center flex-col max-[650px]:w-[95%] gap-4 mb-[20px]">
 
                 <span className="w-[100%] flex flex-col gap-[10px]">

@@ -101,7 +101,7 @@ const Overview = () => {
                     </span>
                 </div>
             </div>
-            <div className="w-[95%] flex gap-[20px] flex-col items-center justify-center bg-white p-[10px]">
+            <div className="w-[94%] flex gap-[20px] flex-col items-center justify-center bg-white p-[10px]">
                 <span className="w-[95%]">
                     <p className="w-[95%] text-[18px] font-medium text-[#364a63]">Market Price</p>
                     <p className="w-[95%] text-[14px] text-[#364a63]">Live market prices as seen on trading view</p>

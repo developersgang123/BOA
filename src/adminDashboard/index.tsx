@@ -10,7 +10,7 @@ const AdminDashboard = () => {
                 </div>
                 <div className="w-[85%]  flex justify-center max-[650px]:ml-[0px] max-[650px]:w-[100%]">
                     <div className="w-[100%] h-[100vh] bg-[#F5F6FA] ">
-                        <Layout/>
+                        <Layout />
                     </div>
                 </div>
             </div>

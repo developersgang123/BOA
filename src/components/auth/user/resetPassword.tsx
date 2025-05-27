@@ -30,7 +30,7 @@ const ResetPassword = () => {
     };
 
     return (
-        <div className="w-full h-[100vh] flex items-center justify-center bg-black">
+        <div className="w-full h-[100vh] flex items-center justify-center bg-gray-500">
             <div className="w-[30%] h-[60vh] bg-white flex justify-center items-center flex-col max-[650px]:w-[95%] p-5 shadow-lg">
                 <h2 className="font-semibold text-[20px] mb-4">Reset your password</h2>
                 <p>Please enter your new password below.</p>

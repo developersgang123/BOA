@@ -5,7 +5,7 @@ interface TableProps<T> {
     data: T[];
     emptyMessage?: string;
     rowsPerPage?: number;
-    onRowClick?: (row: T) => void;  // Row is of type T
+    onRowClick?: (row: T) => void;
 }
 
 const Table = <T extends object>({
@@ -20,17 +20,16 @@ const Table = <T extends object>({
 
     const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSearchQuery(event.target.value);
-        setCurrentPage(1); // Reset to first page on search
+        setCurrentPage(1);
     };
 
-    const filteredData = data.filter(row =>
-        columns.some(column =>
+    const filteredData = data.filter((row) =>
+        columns.some((column) =>
             String(row[column]).toLowerCase().includes(searchQuery.toLowerCase())
         )
     );
 
     const totalPages = Math.ceil(filteredData.length / rowsPerPage);
-
     const currentData = filteredData.slice(
         (currentPage - 1) * rowsPerPage,
         currentPage * rowsPerPage
@@ -50,37 +49,38 @@ const Table = <T extends object>({
                     placeholder="Search..."
                     value={searchQuery}
                     onChange={handleSearchChange}
-                    className="px-4 py-2 border rounded w-full"
+                    className="px-4 py-2 border border-gray-300 rounded-lg w-full focus:ring-2 focus:ring-indigo-400 focus:outline-none"
                 />
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto rounded-lg shadow">
                 <table className="min-w-full border-collapse">
-                    <thead>
+                    <thead className="bg-gray-800 sticky top-0 z-10">
                         <tr>
                             {columns.map((column) => (
                                 <th
                                     key={String(column)}
-                                    className="px-4 py-2 border-b-2 border-gray-300 text-left text-sm font-semibold text-white"
+                                    className="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider"
                                 >
                                     {String(column)}
                                 </th>
                             ))}
                         </tr>
                     </thead>
+
                     <tbody>
                         {currentData.length > 0 ? (
                             currentData.map((row, rowIndex) => (
                                 <tr
                                     key={rowIndex}
-                                    className="bg-white border-b last:border-0 hover:bg-gray-100 cursor-pointer"
+                                    className={`transition duration-200 ${rowIndex % 2 === 0 ? "bg-white" : "bg-gray-50"
+                                        } hover:bg-indigo-50 cursor-pointer`}
                                     onClick={() => onRowClick?.(row)}
                                 >
                                     {columns.map((column) => (
                                         <td
                                             key={String(column)}
-                                            className="px-4 py-2 text-sm"
-                                            data-label={String(column)}
+                                            className="px-4 py-3 text-sm text-gray-700"
                                         >
                                             {String(row[column])}
                                         </td>
@@ -91,7 +91,7 @@ const Table = <T extends object>({
                             <tr>
                                 <td
                                     colSpan={columns.length}
-                                    className="text-center py-4 text-black"
+                                    className="text-center py-6 text-gray-500"
                                 >
                                     {emptyMessage}
                                 </td>
@@ -101,26 +101,26 @@ const Table = <T extends object>({
                 </table>
             </div>
 
-            <div className="flex justify-between items-center mt-4">
-                <span className="max-[650px]:text-[12px]">
+            <div className="flex flex-wrap justify-between items-center mt-4 text-sm">
+                <span className="text-gray-600">
                     Showing {currentPage} of {totalPages}
                 </span>
-                <span className="flex gap-[10px]">
+                <div className="flex gap-2 mt-2 max-[450px]:w-full max-[450px]:justify-between">
                     <button
-                        className="px-4 py-2 bg-gray-200 rounded max-[650px]:px-2 max-[650px]:py-1 max-[650px]:text-[12px]"
+                        className="px-3 py-1.5 bg-gray-200 rounded hover:bg-gray-300 transition disabled:opacity-50"
                         onClick={() => handlePageChange(currentPage - 1)}
                         disabled={currentPage === 1}
                     >
                         Previous
                     </button>
                     <button
-                        className="px-4 py-2 bg-gray-200 rounded max-[650px]:px-2 max-[650px]:py-1 max-[650px]:text-[12px]"
+                        className="px-3 py-1.5 bg-gray-200 rounded hover:bg-gray-300 transition disabled:opacity-50"
                         onClick={() => handlePageChange(currentPage + 1)}
                         disabled={currentPage === totalPages}
                     >
                         Next
                     </button>
-                </span>
+                </div>
             </div>
         </div>
     );
