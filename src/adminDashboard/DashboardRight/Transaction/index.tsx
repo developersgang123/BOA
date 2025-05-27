@@ -71,9 +71,9 @@ const AdminTransactionHistory = () => {
                                 <td data-label="Date of Deposit">{new Date(transaction.createdAt).toLocaleDateString()}</td>
                                 <td data-label="Payment Method">{transaction.payment_method}</td>
                                 <td data-label="Actions">
-                                    <button 
-                                        onClick={() => handleConfirm(transaction._id)} 
-                                        disabled={transaction.status === 'completed' || loadingTransactionId === transaction._id} 
+                                    <button
+                                        onClick={() => handleConfirm(transaction._id)}
+                                        disabled={transaction.status === 'completed' || loadingTransactionId === transaction._id}
                                         style={{ backgroundColor: '#182536', padding: '8px', color: 'white' }}
                                     >
                                         {loadingTransactionId === transaction._id ? 'Loading...' : transaction.status === 'completed' ? 'Payment Confirmed' : 'Confirm'}
@@ -84,7 +84,9 @@ const AdminTransactionHistory = () => {
                     </tbody>
                 </table>
             ) : (
-                <p>No transactions found.</p>
+                <div className='AllUser'>
+                    <p>No transactions found.</p>
+                </div>
             )}
         </div>
     );

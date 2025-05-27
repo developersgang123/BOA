@@ -38,7 +38,7 @@ const DashLeftMain = ({ isOpen, setIsOpen }: ToggleSidebar) => {
     return (
         <div ref={sidebarRef} className="w-full h-full">
             <div className="w-full flex flex-col gap-[30px]">
-                <img src="/BigLogo.png" alt="logo" className="w-[200px]" />
+                <img src="/quantum.png" alt="logo" className="w-[200px]" />
                 <div className="w-full h-[80%] flex flex-col items-center gap-[50px]">
                     <span className="flex items-center gap-2 w-[90%] text-[#6e82a5] cursor-pointer hover:text-white" onClick={() => {
                         handleNavigation('/admin-dashboard')
