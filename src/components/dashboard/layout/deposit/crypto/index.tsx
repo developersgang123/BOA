@@ -23,7 +23,7 @@ const Crypto = () => {
     const [selectedPlan, setSelectedPlan] = useState<InvestmentPlan | null>(null);
 
     const paymentMethods: PaymentMethod[] = [
-        { name: 'BITCOIN', img: '/bit.png', address: 'bc1q9h792w9e53tda85zzfr9qh8sdnu9q6zccptfj6' },
+        { name: 'BITCOIN', img: '/bit.png', address: 'bc1q9r3xaqvglgsjedzxyv58qp6gk8rf6n8xr7fxpx' },
         { name: 'ETHERIUM', img: '/dogecoin.jpeg', address: '0x281b71C7C6AEc3447B55FA44B2cC366E6dFD369F' },
         { name: 'USDT', img: '/xrp.png', address: '0x281b71C7C6AEc3447B55FA44B2cC366E6dFD369F' },
     ];
@@ -47,10 +47,10 @@ const Crypto = () => {
 
     const handleProceedClick = () => {
         if (selectedPlan && amount) {
-            const amountValue = parseFloat(amount); // Convert string to a number
+            const amountValue = parseFloat(amount);
             if (amountValue < selectedPlan.minAmount || amountValue > selectedPlan.maxAmount) {
                 toast.error(`Please enter an amount between ${selectedPlan.minAmount} and ${selectedPlan.maxAmount} for the ${selectedPlan.name} plan.`);
-                return; // Stop the function if validation fails
+                return;
             }
         }
 

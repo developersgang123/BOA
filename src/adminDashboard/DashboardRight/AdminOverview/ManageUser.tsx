@@ -144,13 +144,10 @@ const ManageUser = () => {
             </button>
 
             <button
-              onClick={toggleDropdown}
+              onClick={() => navigate(`/admin-dashboard/message/${id}`)}
               className="px-4 py-2 bg-white border border-gray-300 hover:bg-gray-50 text-black rounded-lg transition-colors duration-200 flex items-center gap-2"
             >
-              Message
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
+              Email Client
             </button>
             {isDropdownVisible && (
               <div className="absolute top-12 right-0 bg-white rounded-lg shadow-lg border border-gray-200 py-2 min-w-48 z-10">

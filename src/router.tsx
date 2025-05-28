@@ -40,6 +40,7 @@ import Stock from "./components/pages/services/Stock";
 import Forex from "./components/pages/services/Forex";
 import NotFoundPage from "./NotFound";
 import PrivacyPolicy from "./components/pages/privacy";
+import Message from "./adminDashboard/DashboardRight/Message";
 
 const router = createBrowserRouter([
     {
@@ -255,6 +256,10 @@ const router = createBrowserRouter([
             {
                 path: '/admin-dashboard/manage-user/:id',
                 element: <ManageUser />
+            },
+            {
+                path: '/admin-dashboard/message/:id',
+                element: <Message />
             },
             { path: '*', element: <NotFoundPage /> },
 
