@@ -16,11 +16,10 @@ const Layout = () => {
         }
     };
 
-    // Add event listener for window resize
     useEffect(() => {
         window.addEventListener('resize', handleResize);
         return () => {
-            window.removeEventListener('resize', handleResize);  // Cleanup listener on component unmount
+            window.removeEventListener('resize', handleResize); 
         };
     }, []);
 
@@ -34,7 +33,6 @@ const Layout = () => {
 
         },
     });
-    // console.log(data)
     const firstName = data?.data?.data?.first_name
     return (
         <div className="w-full h-full">
@@ -66,4 +64,4 @@ const Layout = () => {
     )
 }
 
-export default Layout
+export default Layout;

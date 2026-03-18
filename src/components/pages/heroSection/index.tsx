@@ -20,7 +20,7 @@ export default function HeroSection() {
     };
 
     return (
-        <div className="relative w-full h-screen overflow-hidden font-sans bg-[#0B1118]">
+        <div className="relative w-full overflow-hidden  font-sans bg-[#0B1118]">
             {/* Background Image */}
             <div className="absolute inset-0">
                 <div
@@ -35,8 +35,8 @@ export default function HeroSection() {
             <div className="absolute bottom-[-120px] right-[-120px] w-[380px] h-[380px] rounded-full bg-[#C28F3C] opacity-25 blur-[70px]" />
 
             {/* Overlay */}
-            <div className="relative z-10 w-full h-full flex items-center justify-center px-6 md:px-12">
-                <div className="w-full max-w-[1200px] grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div className="relative z-10 w-full min-h-screen flex items-center justify-center px-6 md:px-12 pt-[90px] pb-[90px]">
+                <div className="w-full max-w-[1200px] grid grid-cols-1 md:grid-cols-2 gap-10 items-start md:items-center">
                     <div className="text-left flex flex-col gap-6">
                         <div className="inline-flex items-center gap-2 text-[#F3E9D2] text-xs uppercase tracking-[0.3em]">
                             <span className="w-8 h-[1px] bg-[#F3E9D2]" />
@@ -81,8 +81,8 @@ export default function HeroSection() {
                         </div>
                     </div>
 
-                    <div className="relative flex items-center justify-center">
-                        <div className="w-full max-w-[420px] bg-[#111A23] border border-[#263342] rounded-[20px] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
+                    <div className="relative flex items-center justify-center md:justify-end mt-6 md:mt-0 pb-8">
+                        <div className="w-full max-w-[480px] bg-[#111A23] border border-[#263342] rounded-[20px] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
                             <p className="text-xs uppercase tracking-[0.25em] text-[#7F8B99]">Market Focus</p>
                             <div className="mt-4 flex flex-col gap-4">
                                 {[
@@ -106,7 +106,7 @@ export default function HeroSection() {
                                 <span className="text-[#CFA85A]">Updated Weekly</span>
                             </div>
                         </div>
-                        <div className="absolute -bottom-6 -left-6 w-[120px] h-[120px] rounded-[20px] bg-[#1A2B26] border border-[#27423B] flex items-center justify-center text-[#CFA85A] text-xs tracking-[0.2em] rotate-[-6deg]">
+                        <div className="absolute -bottom-3 -left-6 w-[120px] h-[120px] rounded-[20px] bg-[#1A2B26] border border-[#27423B] items-center justify-center text-[#CFA85A] text-xs tracking-[0.2em] rotate-[-6deg] hidden sm:flex">
                             GROWTH
                         </div>
                     </div>

@@ -1,6 +1,7 @@
 import AirDropBanner from './airdropbanner';
 import ForYou from './foryou';
 import HeroPage from './hero';
+import MarketSection from './market';
 import Purpose from './purpose';
 import TestimonialSlider from './Testimonial';
 import WhyChooseUs from './whyus';
@@ -11,6 +12,7 @@ const Entry = () => {
   return (
     <Layout>
       <HeroPage />
+      <MarketSection />
       <Purpose />
       <WhyChooseUs />
       <Plans />

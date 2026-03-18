@@ -42,7 +42,7 @@ const Header = () => {
         className={`w-[100%] h-[10vh] flex justify-center items-center fixed top-0 z-50 transition-colors duration-300 ${isScrolled ? 'bg-[#0B1118] shadow-lg' : 'bg-transparent'
           }`}
       >
-        <div className="w-[85%] h-full flex items-center justify-center ml-10">
+        <div className="w-[85%] h-full flex items-center justify-center max-[650px]:justify-between md:ml-10">
           <span className="w-[30%] h-[100%] flex items-center max-[650px]:w-[50%]">
             <img src="/quantum.png" alt="" className='w-[180px] max-[650px]:w-[300px]' />
           </span>

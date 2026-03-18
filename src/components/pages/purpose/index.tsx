@@ -16,7 +16,7 @@ const Purpose = () => {
                 >
                     <p className="text-[12px] uppercase tracking-[0.35em] text-[#7F8B99]">Our Purpose</p>
                     <p className="text-[46px] max-[650px]:text-[30px] text-[#F7F3EA] font-semibold">Focused markets. Clear growth paths.</p>
-                    <p className="text-[14px] text-[#9DB0C3] mt-3 font-normal">
+                    <p className="text-[14px] text-[#9DB0C3] mt-3 mb-4 font-normal">
                         We concentrate on Bitcoin, Oil, and Agriculture to deliver disciplined strategies with transparent targets.
                     </p>
                 </motion.div>
