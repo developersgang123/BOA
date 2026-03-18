@@ -4,6 +4,7 @@ import HeroPage from './hero';
 import Purpose from './purpose';
 import TestimonialSlider from './Testimonial';
 import WhyChooseUs from './whyus';
+import Plans from './plans';
 import Layout from './Layout';
 
 const Entry = () => {
@@ -12,6 +13,7 @@ const Entry = () => {
       <HeroPage />
       <Purpose />
       <WhyChooseUs />
+      <Plans />
       <AirDropBanner />
       <TestimonialSlider />
       <ForYou />

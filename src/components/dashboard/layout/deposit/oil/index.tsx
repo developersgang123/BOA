@@ -12,11 +12,12 @@ interface PaymentMethod {
 interface InvestmentPlan {
     name: string;
     minAmount: number;
-    maxAmount: number;
-    percentage: string;
+    maxAmount: number | null;
+    target: string;
+    example?: string;
 }
 
-const RealEstate = () => {
+const Oil = () => {
     const navigate = useNavigate();
     const [amount, setAmount] = useState<string>('');
     const [selectedMethod, setSelectedMethod] = useState<PaymentMethod | null>(null);
@@ -29,11 +30,18 @@ const RealEstate = () => {
     ];
 
     const plans: InvestmentPlan[] = [
-        { name: 'BASIC', minAmount: 1000, maxAmount: 10000, percentage: '50' },
-        { name: 'PLATINUM', minAmount: 100000, maxAmount: 10000000, percentage: '150' },
-        { name: 'SILVER', minAmount: 5000, maxAmount: 49999, percentage: '300' },
-        { name: 'GOLD', minAmount: 50000, maxAmount: 99999, percentage: '400' }
+        { name: 'Beginner', minAmount: 1000, maxAmount: 9999, target: '8-18% weekly', example: '$1,000 -> $80-$180 weekly' },
+        { name: 'Gold', minAmount: 10000, maxAmount: 49999, target: '12-22% weekly' },
+        { name: 'Diamond', minAmount: 50000, maxAmount: 99999, target: '25-40% monthly' },
+        { name: 'Retirement', minAmount: 100000, maxAmount: null, target: '50-70% every 2 months' }
     ];
+
+    const formatAmount = (value: number) => value.toLocaleString('en-US');
+    const getRangeLabel = (plan: InvestmentPlan) => (
+        plan.maxAmount !== null
+            ? `$${formatAmount(plan.minAmount)} - $${formatAmount(plan.maxAmount)}`
+            : `$${formatAmount(plan.minAmount)}+`
+    );
 
     const handlePaymentMethodClick = (method: PaymentMethod) => {
         setSelectedMethod(method);
@@ -48,8 +56,13 @@ const RealEstate = () => {
     const handleProceedClick = () => {
         if (selectedPlan && amount) {
             const amountValue = parseFloat(amount);
-            if (amountValue < selectedPlan.minAmount || amountValue > selectedPlan.maxAmount) {
-                toast.error(`Please enter an amount between ${selectedPlan.minAmount} and ${selectedPlan.maxAmount} for the ${selectedPlan.name} plan.`);
+            const isBelowMin = amountValue < selectedPlan.minAmount;
+            const isAboveMax = selectedPlan.maxAmount !== null && amountValue > selectedPlan.maxAmount;
+            if (isBelowMin || isAboveMax) {
+                const rangeText = selectedPlan.maxAmount !== null
+                    ? `between $${formatAmount(selectedPlan.minAmount)} and $${formatAmount(selectedPlan.maxAmount)}`
+                    : `of at least $${formatAmount(selectedPlan.minAmount)}`;
+                toast.error(`Please enter an amount ${rangeText} for the ${selectedPlan.name} plan.`);
                 return;
             }
         }
@@ -59,8 +72,7 @@ const RealEstate = () => {
                 state: {
                     method: selectedMethod,
                     plan: selectedPlan,
-                    amount,
-                    percentage: selectedPlan.percentage
+                    amount
                 }
             });
         } else {
@@ -75,10 +87,10 @@ const RealEstate = () => {
                     <BsArrowLeftShort />
                     <p>Deposit</p>
                 </span>
-                <p className="text-[32px] text-[#364a63]">Crypto Plans</p>
+                <p className="text-[32px] text-[#364a63]">Oil Plans</p>
                 <p className="w-[60%] leading-normal text-[#8492A6] max-[650px]:w-[100%]">
-                    You can choose to invest in any plan. Kindly note that tax and all related fees have been added automatically to the minimum
-                    investment amount. You do not have to bother about paying them separately.
+                    Based on energy trading in Crude Oil. You can choose to invest in any plan. Kindly note that tax and all related fees have been
+                    added automatically to the minimum investment amount. You do not have to bother about paying them separately.
                 </p>
 
                 <div className="w-[50%] rounded-[8px] flex flex-col bg-white justify-center gap-[20px] max-[650px]:w-[100%] p-[20px]">
@@ -99,7 +111,11 @@ const RealEstate = () => {
                                     />
                                     <p className="text-[#8492a6]">{plan.name}</p>
                                 </span>
-                                <p className="text-[12px] text-[#8492a6]">Profit Percentage {plan.percentage}%<br /> Minimum Deposit {plan.minAmount} ; Maximum Deposit {plan.maxAmount}</p>
+                                <p className="text-[12px] text-[#8492a6]">
+                                    Target Return {plan.target}
+                                    <br /> Range {getRangeLabel(plan)}
+                                    {plan.example ? <><br /> Example {plan.example}</> : null}
+                                </p>
                             </div>
                         ))}
                     </div>
@@ -149,4 +165,4 @@ const RealEstate = () => {
     );
 };
 
-export default RealEstate;
+export default Oil;

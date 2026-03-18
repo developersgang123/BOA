@@ -15,22 +15,28 @@ interface PaymentMethod {
 interface InvestmentPlan {
     name: string;
     minAmount: number;
-    maxAmount: number;
-    percentage: string;
+    maxAmount: number | null;
+    target: string;
+    example?: string;
 }
 
 interface LocationState {
     method: PaymentMethod;
     amount: string;
     plan: InvestmentPlan;
-    percentage: string;
 }
 
 const DepositDetails: React.FC = () => {
     const location = useLocation();
     const navigate = useNavigate()
-    const { method, amount, plan, percentage } = location.state as LocationState;
+    const { method, amount, plan } = location.state as LocationState;
     const [file, setFile] = useState<File | null>(null);
+    const formatAmount = (value: number) => value.toLocaleString('en-US');
+    const getRangeLabel = (selectedPlan: InvestmentPlan) => (
+        selectedPlan.maxAmount !== null
+            ? `$${formatAmount(selectedPlan.minAmount)} - $${formatAmount(selectedPlan.maxAmount)}`
+            : `$${formatAmount(selectedPlan.minAmount)}+`
+    );
 
     // const queryClient = useQueryClient()
     const { mutate, isLoading } = useMutation(completeDeposit, {
@@ -81,7 +87,7 @@ const DepositDetails: React.FC = () => {
         formData.append('wallet_address', method.address);
         formData.append('payment_proof', file);
         formData.append('selected_plan', plan.name);
-        formData.append('interest_percentage', percentage);
+        formData.append('interest_percentage', plan.target);
 
         loadingToastId = toast.loading('Waiting...');
         mutate(formData);
@@ -112,10 +118,10 @@ const DepositDetails: React.FC = () => {
                     <h3 className="text-gray-900 text-[20px]">Plan</h3>
                     <p className="text-[14px]">{plan.name}</p>
                     <p className="text-gray-600">
-                       Interest Percentage: {plan.percentage}%
+                       Target Return: {plan.target}
                     </p>
                     <p className="text-gray-500 text-sm">
-                      Range:   Minimum Deposit {plan.minAmount} || Maximum Deposit {plan.maxAmount}
+                      Range: {getRangeLabel(plan)}
                     </p>
                 </div>
             </div>

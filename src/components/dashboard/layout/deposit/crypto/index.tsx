@@ -12,11 +12,12 @@ interface PaymentMethod {
 interface InvestmentPlan {
     name: string;
     minAmount: number;
-    maxAmount: number;
-    percentage: string;
+    maxAmount: number | null;
+    target: string;
+    example?: string;
 }
 
-const Crypto = () => {
+const Bitcoin = () => {
     const navigate = useNavigate();
     const [amount, setAmount] = useState<string>('');
     const [selectedMethod, setSelectedMethod] = useState<PaymentMethod | null>(null);
@@ -29,11 +30,18 @@ const Crypto = () => {
     ];
 
     const plans: InvestmentPlan[] = [
-        { name: 'BASIC', minAmount: 1000, maxAmount: 9999, percentage: '50' },
-        { name: 'PLATINUM', minAmount: 10000, maxAmount: 49999, percentage: '150' },
-        { name: 'SILVER', minAmount: 50000, maxAmount: 99999, percentage: '300' },
-        { name: 'GOLD', minAmount: 100000, maxAmount: 5000000, percentage: '400' }
+        { name: 'Beginner', minAmount: 1000, maxAmount: 9999, target: '10-20% weekly', example: '$1,000 -> $100-$200 weekly' },
+        { name: 'Gold', minAmount: 10000, maxAmount: 49999, target: '15-25% weekly' },
+        { name: 'Diamond', minAmount: 50000, maxAmount: 99999, target: '30-45% monthly' },
+        { name: 'Retirement', minAmount: 100000, maxAmount: null, target: '60-80% every 2 months' }
     ];
+
+    const formatAmount = (value: number) => value.toLocaleString('en-US');
+    const getRangeLabel = (plan: InvestmentPlan) => (
+        plan.maxAmount !== null
+            ? `$${formatAmount(plan.minAmount)} - $${formatAmount(plan.maxAmount)}`
+            : `$${formatAmount(plan.minAmount)}+`
+    );
 
     const handlePaymentMethodClick = (method: PaymentMethod) => {
         setSelectedMethod(method);
@@ -48,8 +56,13 @@ const Crypto = () => {
     const handleProceedClick = () => {
         if (selectedPlan && amount) {
             const amountValue = parseFloat(amount);
-            if (amountValue < selectedPlan.minAmount || amountValue > selectedPlan.maxAmount) {
-                toast.error(`Please enter an amount between ${selectedPlan.minAmount} and ${selectedPlan.maxAmount} for the ${selectedPlan.name} plan.`);
+            const isBelowMin = amountValue < selectedPlan.minAmount;
+            const isAboveMax = selectedPlan.maxAmount !== null && amountValue > selectedPlan.maxAmount;
+            if (isBelowMin || isAboveMax) {
+                const rangeText = selectedPlan.maxAmount !== null
+                    ? `between $${formatAmount(selectedPlan.minAmount)} and $${formatAmount(selectedPlan.maxAmount)}`
+                    : `of at least $${formatAmount(selectedPlan.minAmount)}`;
+                toast.error(`Please enter an amount ${rangeText} for the ${selectedPlan.name} plan.`);
                 return;
             }
         }
@@ -59,8 +72,7 @@ const Crypto = () => {
                 state: {
                     method: selectedMethod,
                     plan: selectedPlan,
-                    amount,
-                    percentage: selectedPlan.percentage
+                    amount
                 }
             });
         } else {
@@ -76,10 +88,10 @@ const Crypto = () => {
                     <BsArrowLeftShort />
                     <p>Deposit</p>
                 </span>
-                <p className="text-[32px] text-[#364a63]">Crypto Plans</p>
+                <p className="text-[32px] text-[#364a63]">Bitcoin Plans</p>
                 <p className="w-[60%] leading-normal text-[#8492A6] max-[650px]:w-[100%]">
-                    You can choose to invest in any plan. Kindly note that tax and all related fees have been added automatically to the minimum
-                    investment amount. You do not have to bother about paying them separately.
+                    Based on trading Bitcoin. You can choose to invest in any plan. Kindly note that tax and all related fees have been added
+                    automatically to the minimum investment amount. You do not have to bother about paying them separately.
                 </p>
 
                 <div className="w-[50%] rounded-[8px] flex flex-col bg-white justify-center gap-[20px] max-[650px]:w-[100%] p-[20px]">
@@ -100,7 +112,11 @@ const Crypto = () => {
                                     />
                                     <p className="text-[#8492a6]">{plan.name}</p>
                                 </span>
-                                <p className="text-[12px] text-[#8492a6]"> Profit Percentage {plan.percentage}% <br /> Minimum Deposit {plan.minAmount} ; Maximum Deposit {plan.maxAmount}</p>
+                                <p className="text-[12px] text-[#8492a6]">
+                                    Target Return {plan.target}
+                                    <br /> Range {getRangeLabel(plan)}
+                                    {plan.example ? <><br /> Example {plan.example}</> : null}
+                                </p>
                             </div>
                         ))}
                     </div>
@@ -150,4 +166,4 @@ const Crypto = () => {
     );
 };
 
-export default Crypto;
+export default Bitcoin;

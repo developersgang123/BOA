@@ -16,9 +16,10 @@ const Deposits = () => {
                     We offer investments to QuantumTrade  members in various financial services. You can select any service that interest you the most to start your investment.
                     Please kindly note that the accrued interest on each financial service differ.
                 </p>
-                <div className="w-[50%] h-[250px] rounded-[8px] flex flex-col bg-white justify-center gap-[20px] max-[650px]:w-[100%]">
-                    <button className="w-[180px] h-[50px] p-[10px] bg-[#264653] rounded-[8px] text-white ml-[50px]" onClick={() => navigate('/dashboard/real-estate')}>Real Estate Plans</button>
-                    <button className="w-[150px] h-[50px] p-[10px] bg-[#264653] rounded-[8px] text-white ml-[50px]" onClick={() => navigate('/dashboard/crypto')}>Crypto Plans</button>
+                <div className="w-[50%] rounded-[8px] flex flex-col bg-white justify-center gap-[20px] max-[650px]:w-[100%] p-[20px]">
+                    <button className="w-[200px] h-[50px] p-[10px] bg-[#264653] rounded-[8px] text-white" onClick={() => navigate('/dashboard/bitcoin')}>Bitcoin Plans</button>
+                    <button className="w-[200px] h-[50px] p-[10px] bg-[#264653] rounded-[8px] text-white" onClick={() => navigate('/dashboard/oil')}>Oil Plans</button>
+                    <button className="w-[200px] h-[50px] p-[10px] bg-[#264653] rounded-[8px] text-white" onClick={() => navigate('/dashboard/agriculture')}>Agriculture Plans</button>
                 </div>
             </div>
             {/* <Outlet /> */}

@@ -4,8 +4,9 @@ import DashboardMain from "./components/dashboard";
 import Overview from "./components/dashboard/layout/overview";
 import Deposits from "./components/dashboard/layout/deposit/deposits";
 import Withdraw from "./components/dashboard/layout/withdraw";
-import RealEstate from "./components/dashboard/layout/deposit/real-estate";
-import Crypto from "./components/dashboard/layout/deposit/crypto";
+import Oil from "./components/dashboard/layout/deposit/oil";
+import Bitcoin from "./components/dashboard/layout/deposit/crypto";
+import Agriculture from "./components/dashboard/layout/deposit/agriculture";
 import Affliate from "./components/dashboard/layout/affliate";
 import Entry from "./components/pages";
 import CareerSection from "./components/pages/career";
@@ -31,13 +32,9 @@ import AllUser from "./adminDashboard/DashboardRight/AdminOverview/AllUser";
 import AdminTransactionHistory from "./adminDashboard/DashboardRight/Transaction";
 import ManageUser from "./adminDashboard/DashboardRight/AdminOverview/ManageUser";
 import UpdateUserProfile from "./components/dashboard/layout/updateUser";
-import RealEstates from "./components/pages/services/RealEstate";
-import Retirement from "./components/pages/services/Retirement";
-import Gold from "./components/pages/services/Gold";
-import CryptoCurrency from "./components/pages/services/CryptoCurrency";
-import NFTs from "./components/pages/services/NFTs";
-import Stock from "./components/pages/services/Stock";
-import Forex from "./components/pages/services/Forex";
+import AgricultureService from "./components/pages/services/Agriculture";
+import OilService from "./components/pages/services/Oil";
+import BitcoinService from "./components/pages/services/Bitcoin";
 import NotFoundPage from "./NotFound";
 import PrivacyPolicy from "./components/pages/privacy";
 import Message from "./adminDashboard/DashboardRight/Message";
@@ -86,58 +83,26 @@ const router = createBrowserRouter([
         ),
     },
     {
-        path: '/realestate',
+        path: '/bitcoin',
         element: (
             <Layout>
-                <RealEstates />
+                <BitcoinService />
             </Layout>
         ),
     },
     {
-        path: '/retirement',
+        path: '/oil',
         element: (
             <Layout>
-                <Retirement />
+                <OilService />
             </Layout>
         ),
     },
     {
-        path: '/gold',
+        path: '/agriculture',
         element: (
             <Layout>
-                <Gold />
-            </Layout>
-        ),
-    },
-    {
-        path: '/crypto',
-        element: (
-            <Layout>
-                <CryptoCurrency />
-            </Layout>
-        ),
-    },
-    {
-        path: '/nfts',
-        element: (
-            <Layout>
-                <NFTs />
-            </Layout>
-        ),
-    },
-    {
-        path: '/stocks',
-        element: (
-            <Layout>
-                <Stock />
-            </Layout>
-        ),
-    },
-    {
-        path: '/forex',
-        element: (
-            <Layout>
-                <Forex />
+                <AgricultureService />
             </Layout>
         ),
     },
@@ -182,12 +147,24 @@ const router = createBrowserRouter([
                 element: <Deposits />,
             },
             {
-                path: '/dashboard/real-estate',
-                element: <RealEstate />
+                path: '/dashboard/bitcoin',
+                element: <Bitcoin />
             },
             {
                 path: '/dashboard/crypto',
-                element: <Crypto />
+                element: <Bitcoin />
+            },
+            {
+                path: '/dashboard/oil',
+                element: <Oil />
+            },
+            {
+                path: '/dashboard/real-estate',
+                element: <Oil />
+            },
+            {
+                path: '/dashboard/agriculture',
+                element: <Agriculture />
             },
             {
                 path: '/dashboard/deposit-details',
