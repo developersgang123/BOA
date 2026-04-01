@@ -29,7 +29,7 @@ export const userSignup = async (data: UsersIgnupInterface) => {
     return await axios.post(`${VITE_ENDPOINT_RENDER}/user`, data)
 };
 
-export const verifyUser = async (data: { verifyCode: number }) => {
+export const verifyUser = async (data: { email: string; verifyCode: number }) => {
     console.log(data);
     return await axios.patch(`${VITE_ENDPOINT_VERCEL}/user/verify`, data)
 };

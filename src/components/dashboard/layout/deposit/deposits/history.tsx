@@ -43,15 +43,15 @@ const DepositHistory = () => {
     }));
 
     return (
-        <div className="w-full flex items-center justify-center mt-[50px]">
-            <div className="w-[90%] flex flex-col gap-[20px]">
-                <span className="w-[100%] flex items-center" onClick={() => navigate('/dashboard')}>
+        <div className="w-full flex justify-center">
+            <div className="w-full max-w-[1100px] px-6 py-8 flex flex-col gap-6">
+                <span className="w-full flex items-center gap-2 text-[#CFA85A] cursor-pointer" onClick={() => navigate('/dashboard')}>
                     <BsArrowLeftShort />
                     <p>Dashboard</p>
                 </span>
-                <p className="text-[32px] text-[#364a63]">Deposit History</p>
-                <p className="w-[60%] leading-normal text-[#8492A6] max-[650px]:w-[100%]">
-                    View your QuantumTrade Deposit history here
+                <p className="text-3xl md:text-4xl font-serif text-[#F7F3EA]">Deposit History</p>
+                <p className="w-full md:w-[70%] leading-normal text-[#9DB0C3]">
+                    View your QuantumTrade deposit history here.
                 </p>
                 <Table columns={columns} data={formattedData} rowsPerPage={5} />
             </div>

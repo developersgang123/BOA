@@ -49,18 +49,18 @@ const Table = <T extends object>({
                     placeholder="Search..."
                     value={searchQuery}
                     onChange={handleSearchChange}
-                    className="px-4 py-2 border border-gray-300 rounded-lg w-full focus:ring-2 focus:ring-indigo-400 focus:outline-none"
+                    className="px-4 py-2 border border-[#263342] rounded-lg w-full bg-[#0F1720] text-[#F7F3EA] placeholder:text-[#526173] focus:ring-2 focus:ring-[#CFA85A] focus:outline-none"
                 />
             </div>
 
-            <div className="overflow-x-auto rounded-lg shadow">
+            <div className="overflow-x-auto rounded-lg border border-[#263342] bg-[#111A23] shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
                 <table className="min-w-full border-collapse">
-                    <thead className="bg-gray-800 sticky top-0 z-10">
+                    <thead className="bg-[#0F1720] sticky top-0 z-10">
                         <tr>
                             {columns.map((column) => (
                                 <th
                                     key={String(column)}
-                                    className="px-4 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider"
+                                    className="px-4 py-3 text-left text-xs font-semibold text-[#9DB0C3] uppercase tracking-wider"
                                 >
                                     {String(column)}
                                 </th>
@@ -73,14 +73,14 @@ const Table = <T extends object>({
                             currentData.map((row, rowIndex) => (
                                 <tr
                                     key={rowIndex}
-                                    className={`transition duration-200 ${rowIndex % 2 === 0 ? "bg-white" : "bg-gray-50"
-                                        } hover:bg-indigo-50 cursor-pointer`}
+                                    className={`transition duration-200 ${rowIndex % 2 === 0 ? "bg-[#111A23]" : "bg-[#0F1720]"
+                                        } hover:bg-[#152333] cursor-pointer`}
                                     onClick={() => onRowClick?.(row)}
                                 >
                                     {columns.map((column) => (
                                         <td
                                             key={String(column)}
-                                            className="px-4 py-3 text-sm text-gray-700"
+                                            className="px-4 py-3 text-sm text-[#CAD3DF]"
                                         >
                                             {String(row[column])}
                                         </td>
@@ -91,7 +91,7 @@ const Table = <T extends object>({
                             <tr>
                                 <td
                                     colSpan={columns.length}
-                                    className="text-center py-6 text-gray-500"
+                                    className="text-center py-6 text-[#7F8B99]"
                                 >
                                     {emptyMessage}
                                 </td>
@@ -102,19 +102,19 @@ const Table = <T extends object>({
             </div>
 
             <div className="flex flex-wrap justify-between items-center mt-4 text-sm">
-                <span className="text-gray-600">
+                <span className="text-[#9DB0C3]">
                     Showing {currentPage} of {totalPages}
                 </span>
                 <div className="flex gap-2 mt-2 max-[450px]:w-full max-[450px]:justify-between">
                     <button
-                        className="px-3 py-1.5 bg-gray-200 rounded hover:bg-gray-300 transition disabled:opacity-50"
+                        className="px-3 py-1.5 bg-[#111A23] border border-[#263342] rounded text-[#CAD3DF] hover:bg-[#152333] transition disabled:opacity-50"
                         onClick={() => handlePageChange(currentPage - 1)}
                         disabled={currentPage === 1}
                     >
                         Previous
                     </button>
                     <button
-                        className="px-3 py-1.5 bg-gray-200 rounded hover:bg-gray-300 transition disabled:opacity-50"
+                        className="px-3 py-1.5 bg-[#111A23] border border-[#263342] rounded text-[#CAD3DF] hover:bg-[#152333] transition disabled:opacity-50"
                         onClick={() => handlePageChange(currentPage + 1)}
                         disabled={currentPage === totalPages}
                     >

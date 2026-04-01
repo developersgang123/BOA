@@ -65,38 +65,38 @@ const Balance = () => {
   };
 
   return (
-    <div className="w-full mt-[40px] flex items-center justify-center">
-      <div className="w-[90%] flex flex-col gap-[20px]">
-        <span className="w-[100%] flex items-center cursor-pointer" onClick={() => navigate('/dashboard/withdraw')}>
+    <div className="w-full flex justify-center">
+      <div className="w-full max-w-[1100px] px-6 py-8 flex flex-col gap-6">
+        <span className="w-full flex items-center gap-2 text-[#CFA85A] cursor-pointer" onClick={() => navigate('/dashboard/withdraw')}>
           <BsArrowLeftShort />
           <p>Withdraw</p>
         </span>
-        <p className="text-[32px] text-[#364a63]">Withdraw Balance</p>
-        <div className="w-[50%] rounded-[8px] flex flex-col bg-white justify-center gap-[40px] max-[650px]:w-[100%] p-[20px]">
-          <p className="w-[80%] leading-normal text-[#8492A6] max-[650px]:w-[100%]">
-            Withdrawals take less than 24hrs to be authorized and completed.
+        <p className="text-3xl md:text-4xl font-serif text-[#F7F3EA]">Withdraw Balance</p>
+        <div className="w-full md:w-[70%] rounded-[16px] flex flex-col bg-[#111A23] border border-[#263342] gap-6 p-6">
+          <p className="w-full leading-normal text-[#9DB0C3]">
+            Withdrawals take less than 24 hours to be authorized and completed.
           </p>
-          <span className="w-[100%] flex flex-col gap-[10px]">
-            <label>Enter Amount to withdraw($)</label>
+          <span className="w-full flex flex-col gap-2">
+            <label className="text-sm text-[#9DB0C3]">Enter Amount to withdraw ($)</label>
             <input
               type="text"
               placeholder="Amount"
-              className="w-[100%] h-[50px] border border-[lightgray] p-[10px] rounded-[6px] outline-none"
+              className="w-full h-[48px] px-3 bg-[#0F1720] border border-[#263342] rounded-[10px] outline-none text-white placeholder:text-[#526173]"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               disabled={mutation.isLoading}
             />
           </span>
-          <div className="w-[100%] flex flex-col gap-[20px]">
-            <p>Choose Payment Method from the list below</p>
-            <div className="w-full flex flex-wrap gap-[10px]">
+          <div className="w-full flex flex-col gap-3">
+            <p className="text-sm text-[#9DB0C3]">Choose Payment Method</p>
+            <div className="w-full flex flex-wrap gap-3">
               {paymentMethods.map((method) => (
                 <span
                   key={method.name}
-                  className={`max-[650px]:w-[150px] w-[200px] h-[80px] flex items-center justify-center gap-[30px] bg-white shadow-lg rounded-[8px] cursor-pointer ${selectedMethod?.name === method.name ? 'border-2 border-green-500' : ''}`}
+                  className={`max-[650px]:w-full w-[200px] h-[70px] flex items-center justify-between px-4 bg-[#0F1720] border border-[#263342] rounded-[12px] cursor-pointer transition-colors ${selectedMethod?.name === method.name ? 'border-[#1F6B5B]' : 'hover:border-[#3A4B60]'}`}
                   onClick={() => handlePaymentMethodClick(method)}
                 >
-                  <p>{method.name}</p>
+                  <p className="text-[#F7F3EA]">{method.name}</p>
                   <input
                     type="checkbox"
                     checked={selectedMethod?.name === method.name}
@@ -106,23 +106,23 @@ const Balance = () => {
               ))}
             </div>
           </div>
-          <span className="w-[100%] flex flex-col gap-[10px]">
-            <label>Enter Wallet Address</label>
+          <span className="w-full flex flex-col gap-2">
+            <label className="text-sm text-[#9DB0C3]">Enter Wallet Address</label>
             <input
               type="text"
               placeholder="Wallet Address"
-              className="w-[100%] h-[50px] border border-[lightgray] p-[10px] rounded-[6px] outline-none"
+              className="w-full h-[48px] px-3 bg-[#0F1720] border border-[#263342] rounded-[10px] outline-none text-white placeholder:text-[#526173]"
               value={walletAddress}
               onChange={(e) => setWalletAddress(e.target.value)}
               disabled={mutation.isLoading}
             />
-            <p className="w-[80%] leading-normal text-[12px] text-[#8492A6] max-[650px]:w-[100%]">
+            <p className="w-full leading-normal text-[12px] text-[#7F8B99]">
               Please enter the correct wallet address to receive your funds.
             </p>
           </span>
-          <div className="w-[100%]">
+          <div className="w-full">
             <button
-              className="w-[100%] h-[50px] text-white rounded-[8px] bg-[#6E00FF]"
+              className="w-full h-[48px] text-[#0B1118] rounded-[999px] bg-[#CFA85A] hover:bg-[#B68F48] transition-colors"
               onClick={handleProceedClick}
               disabled={mutation.isLoading}
             >

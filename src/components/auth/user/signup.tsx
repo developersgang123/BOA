@@ -29,6 +29,7 @@ const CreateAccount = () => {
 
     const { mutate, isLoading } = useMutation(userSignup, {
         onSuccess: async () => {
+            localStorage.setItem('verify_email', email);
             navigate('/verify');
         },
         onError: (err: IErrorResponse) => {

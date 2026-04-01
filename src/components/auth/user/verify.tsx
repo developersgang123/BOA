@@ -28,8 +28,19 @@ const Verify = () => {
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        const email = localStorage.getItem('verify_email');
+        if (!email) {
+            toast.error('Email not found. Please sign up again.');
+            return;
+        }
+        const verificationCodeNumber = Number(verificationCode);
+        if (Number.isNaN(verificationCodeNumber)) {
+            toast.error('Please enter a valid verification code.');
+            return;
+        }
         const userData = {
-            verifyCode: parseInt(verificationCode)
+            email,
+            verifyCode: verificationCodeNumber
         };
         mutate(userData);
     };

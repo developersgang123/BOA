@@ -39,96 +39,83 @@ const Overview = () => {
         });
     };
     return (
-        <div className="w-full h-[100%]  flex flex-col items-center overflow-auto">
-            <div className="mt-[20px] w-[95%]">
-                <TickerTap />
-            </div>
-            <div className="w-[95%] flex flex-wrap items-center p-[10px] max-[650px]:gap-[20px] max-[650px]:p-[0px] mb-[20px]">
-                <div className="w-[65%] max-[650px]:w-[100%]">
-                    <p className="text-[30px]">Dashboard</p>
-                    <p>Welcome {firstName}!, what would you like to do today?</p>
+        <div className="w-full flex justify-center">
+            <div className="w-full max-w-[1200px] px-6 py-8 flex flex-col gap-6">
+                <div className="mt-2 w-full">
+                    <TickerTap />
                 </div>
-                <div className="w-[35%] flex items-center justify-end gap-[10px] max-[650px]:w-[100%] max-[650px]:justify-start">
-                    <button
-                        onClick={() => navigate('/dashboard/deposit')}
-                        className="w-[100px] h-[40px] border text-[13px] flex items-center rounded-[4px] justify-center gap-[5px] "
-                    >
-                        Deposit <IoCloudDownloadOutline />
-                    </button>
-                    <button
-                        onClick={() => navigate('withdraw')}
-                        className="w-[100px] h-[40px] bg-[#182536] text-white rounded-[4px] text-[13px] flex items-center justify-center gap-[5px]"
-                    >
-                        Withdraw <IoCloudUploadOutline />
-                    </button>
-                </div>
-            </div>
-            <div className="w-[95%] flex flex-wrap  gap-[10px] justify-center mb-[20px]">
-                <div className="w-[49%] h-[120px] bg-white flex rounded-[5px] p-[10px] max-[650px]:w-[45%] max-[500px]:w-[100%]">
-                    <span className="w-[45%] ml-[10px] h-[100%] flex flex-col justify-center">
-                        <p className="text-[16px] font-semibold text-[#364a63]">Account Balance</p>
-                        <p className="text-[32px] font-medium text-[#364a63]">${withdrawable_balance}</p>
-                    </span>
-                    <span className="w-[40%]">
 
-                    </span>
+                <div className="w-full flex flex-wrap items-center gap-6">
+                    <div className="flex-1 min-w-[240px]">
+                        <p className="text-xs uppercase tracking-[0.3em] text-[#9DB0C3]">Dashboard</p>
+                        <p className="text-3xl md:text-4xl font-serif text-[#F7F3EA] mt-2">
+                            Welcome {firstName}!
+                        </p>
+                        <p className="text-[#9DB0C3] mt-2">What would you like to do today?</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <button
+                            onClick={() => navigate('/dashboard/deposit')}
+                            className="h-[44px] px-4 border border-[#263342] text-[13px] rounded-[999px] flex items-center gap-2 text-[#F3E9D2] hover:border-[#CFA85A] hover:text-[#CFA85A] transition-colors"
+                        >
+                            Deposit <IoCloudDownloadOutline />
+                        </button>
+                        <button
+                            onClick={() => navigate('withdraw')}
+                            className="h-[44px] px-4 bg-[#CFA85A] text-[#0B1118] rounded-[999px] text-[13px] flex items-center gap-2 hover:bg-[#B68F48] transition-colors"
+                        >
+                            Withdraw <IoCloudUploadOutline />
+                        </button>
+                    </div>
                 </div>
-                <div className="w-[49%] h-[120px] bg-white  rounded-[5px] max-[650px]:w-[45%] max-[500px]:w-[100%]">
-                    <span className="w-[45%] ml-[10px] h-[100%] flex flex-col justify-center">
-                        <p className="text-[16px] font-semibold text-[#364a63]">Total Deposit</p>
-                        <p className="text-[32px] font-medium text-[#364a63]">${total_invest}</p>
-                    </span>
-                    <span className="w-[40%]">
 
-                    </span>
+                <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="bg-[#111A23] border border-[#263342] rounded-[16px] p-5">
+                        <p className="text-sm text-[#9DB0C3]">Account Balance</p>
+                        <p className="text-2xl md:text-3xl font-semibold text-[#F7F3EA] mt-2">${withdrawable_balance}</p>
+                    </div>
+                    <div className="bg-[#111A23] border border-[#263342] rounded-[16px] p-5">
+                        <p className="text-sm text-[#9DB0C3]">Total Deposit</p>
+                        <p className="text-2xl md:text-3xl font-semibold text-[#F7F3EA] mt-2">${total_invest}</p>
+                    </div>
+                    <div className="bg-[#111A23] border border-[#263342] rounded-[16px] p-5">
+                        <p className="text-sm text-[#9DB0C3]">Total Withdrawals</p>
+                        <p className="text-2xl md:text-3xl font-semibold text-[#F7F3EA] mt-2">${total_withdrawal}</p>
+                    </div>
+                    <div className="bg-[#111A23] border border-[#263342] rounded-[16px] p-5">
+                        <p className="text-sm text-[#9DB0C3]">Accumulated Interest</p>
+                        <p className="text-2xl md:text-3xl font-semibold text-[#F7F3EA] mt-2">${total_balance}</p>
+                    </div>
                 </div>
-                <div className="w-[49%] h-[120px] bg-white  rounded-[5px] max-[650px]:w-[45%] max-[500px]:w-[100%]">
-                    <span className="w-[45%] ml-[10px] h-[100%] flex flex-col justify-center">
-                        <p className="text-[16px] font-semibold text-[#364a63]">Total Withdrawals</p>
-                        <p className="text-[32px] font-medium text-[#364a63]">${total_withdrawal}</p>
-                    </span>
-                    <span className="w-[40%]">
 
+                <div className="w-full flex flex-col gap-4 bg-[#111A23] border border-[#263342] rounded-[16px] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
+                    <span>
+                        <p className="text-lg font-medium text-[#F7F3EA]">Market Price</p>
+                        <p className="text-sm text-[#9DB0C3]">Live market prices as seen on TradingView</p>
                     </span>
+                    <TradingViewWidget width="100%" />
                 </div>
-                <div className="w-[49%] h-[120px] bg-white  rounded-[5px] max-[650px]:w-[45%] max-[500px]:w-[100%]">
-                    <span className="w-[45%] ml-[10px] h-[100%] flex flex-col justify-center">
-                        <p className="text-[16px] font-semibold text-[#364a63]">Accumulated Interest</p>
-                        <p className="text-[32px] font-medium text-[#364a63]">${total_balance}</p>
-                    </span>
-                    <span className="w-[40%]">
 
-                    </span>
-                </div>
-            </div>
-            <div className="w-[94%] flex gap-[20px] flex-col items-center justify-center bg-white p-[10px]">
-                <span className="w-[95%]">
-                    <p className="w-[95%] text-[18px] font-medium text-[#364a63]">Market Price</p>
-                    <p className="w-[95%] text-[14px] text-[#364a63]">Live market prices as seen on trading view</p>
-                </span>
-                <TradingViewWidget />
-            </div>
-            <div className="w-[95%] mt-[30px] mb-[20px] flex flex-col gap-[10px]">
-                <p className="text-[20px] text-[#364a63] text-bold max-[650px]:text-[16px]">
-                    Invite members to QuantumTrade and earn more
-                </p>
-                < p className=" max-[650px]:text-[14px]">
-                    Your unique link you can use to invite more members to join you on QuantumTrade. Click the button below to copy.
-                </p>
-                <div className="w-full flex flex-col gap-2">
-                    <p>
-                        Affiliate Link
+                <div className="w-full flex flex-col gap-3 bg-[#0F1720] border border-[#263342] rounded-[16px] p-6">
+                    <p className="text-lg text-[#F7F3EA] font-medium">
+                        Invite members to QuantumTrade and earn more
                     </p>
-                    <span className="w-[100%] h-[50px] border border-[lightgrey] flex items-center p-2 ">
-                        <p>{referralLink}</p>
-                    </span>
+                    <p className="text-[#9DB0C3] text-sm">
+                        Your unique link can be used to invite new members. Click below to copy.
+                    </p>
+                    <div className="w-full flex flex-col gap-2">
+                        <p className="text-xs uppercase tracking-[0.2em] text-[#7F8B99]">Affiliate Link</p>
+                        <span className="w-full h-[50px] border border-[#263342] rounded-[10px] flex items-center px-3 text-[#CAD3DF] bg-[#0B1118]">
+                            <p className="truncate">{referralLink}</p>
+                        </span>
+                    </div>
+                    <button
+                        onClick={copyToClipboard}
+                        className="w-full sm:w-[240px] bg-[#1F6B5B] h-[44px] text-white rounded-[999px] hover:bg-[#1A5B4E] transition-colors"
+                    >
+                        {copied ? "Copied!" : "Copy your affiliate link"}
+                    </button>
                 </div>
-                <button
-                    onClick={copyToClipboard}
-                    className="w-[200px] bg-[#364a63] h-[40px] text-white rounded-[4px] max-[650px]:w-[100%]"
-                >
-                    {copied ? "Copied!" : "Copy your affiliate link"}
-                </button>
             </div>
         </div>
     )

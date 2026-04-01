@@ -39,51 +39,51 @@ const UpdatePassword = () => {
     };
 
     return (
-        <div className="w-full mt-[40px] flex items-center justify-center ">
-            <div className="w-[90%] flex flex-col gap-[20px]">
-                <span className="w-[100%] flex items-center cursor-pointer" onClick={() => navigate('/dashboard')}>
+        <div className="w-full flex justify-center">
+            <div className="w-full max-w-[900px] px-6 py-8 flex flex-col gap-6">
+                <span className="w-full flex items-center gap-2 text-[#CFA85A] cursor-pointer" onClick={() => navigate('/dashboard')}>
                     <BsArrowLeftShort />
                     <p>Dashboard</p>
                 </span>
-                <p className="text-[32px] text-[#364a63]">Password Reset</p>
-                <p className="w-[80%] leading-normal text-[#8492A6] max-[650px]:w-[100%]">
-                    Fill the form below to change your password
+                <p className="text-3xl md:text-4xl font-serif text-[#F7F3EA]">Password Reset</p>
+                <p className="w-full md:w-[80%] leading-normal text-[#9DB0C3]">
+                    Fill the form below to change your password.
                 </p>
-                <form onSubmit={handleSubmit} className="w-[50%] rounded-[8px] flex flex-col bg-white justify-center gap-[40px] max-[650px]:w-[100%] p-[20px]">
-                    <span className="w-[100%] flex flex-col gap-[10px]">
-                        <label>Old Password</label>
+                <form onSubmit={handleSubmit} className="w-full md:w-[70%] rounded-[16px] flex flex-col bg-[#111A23] border border-[#263342] gap-6 p-6">
+                    <span className="w-full flex flex-col gap-2">
+                        <label className="text-sm text-[#9DB0C3]">Old Password</label>
                         <input
                             type="password"
                             value={oldPassword}
                             onChange={(e) => setOldPassword(e.target.value)}
-                            className="w-[60%] h-[50px] border border-[lightgray] p-[10px] rounded-[6px] outline-none"
+                            className="w-full md:w-[70%] h-[48px] px-3 bg-[#0F1720] border border-[#263342] rounded-[10px] outline-none text-white placeholder:text-[#526173]"
                             required
                         />
                     </span>
-                    <span className="w-[100%] flex flex-col gap-[10px]">
-                        <label>New Password</label>
+                    <span className="w-full flex flex-col gap-2">
+                        <label className="text-sm text-[#9DB0C3]">New Password</label>
                         <input
                             type="password"
                             value={newPassword}
                             onChange={(e) => setNewPassword(e.target.value)}
-                            className="w-[60%] h-[50px] border border-[lightgray] p-[10px] rounded-[6px] outline-none"
+                            className="w-full md:w-[70%] h-[48px] px-3 bg-[#0F1720] border border-[#263342] rounded-[10px] outline-none text-white placeholder:text-[#526173]"
                             required
                         />
                     </span>
-                    <span className="w-[100%] flex flex-col gap-[10px]">
-                        <label>Confirm New Password</label>
+                    <span className="w-full flex flex-col gap-2">
+                        <label className="text-sm text-[#9DB0C3]">Confirm New Password</label>
                         <input
                             type="password"
                             value={confirmNewPassword}
                             onChange={(e) => setConfirmNewPassword(e.target.value)}
-                            className="w-[60%] h-[50px] border border-[lightgray] p-[10px] rounded-[6px] outline-none"
+                            className="w-full md:w-[70%] h-[48px] px-3 bg-[#0F1720] border border-[#263342] rounded-[10px] outline-none text-white placeholder:text-[#526173]"
                             required
                         />
                     </span>
-                    <div className="w-[100%]">
+                    <div className="w-full">
                         <button
                             type="submit"
-                            className="w-[60%] h-[50px] text-white rounded-[8px] bg-[#6E00FF]"
+                            className="w-full md:w-[70%] h-[48px] text-[#0B1118] rounded-[999px] bg-[#CFA85A] hover:bg-[#B68F48] transition-colors"
                             disabled={isLoading}
                         >
                             {isLoading ? 'Updating Password...' : 'Update Password'}

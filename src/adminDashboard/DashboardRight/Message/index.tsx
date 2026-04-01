@@ -27,34 +27,60 @@ const Message = () => {
     };
 
     return (
-        <div className="max-w-xl mx-auto mt-10 p-6 bg-white shadow-md rounded-lg">
-            <h2 className="text-2xl font-bold mb-4">Send a Message</h2>
-            {success && <p className="text-green-600 mb-4">Message sent successfully!</p>}
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                <div>
-                    <label className="block text-sm font-medium">Subject</label>
-                    <input
-                        {...register("subject", { required: true })}
-                        className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200"
-                        placeholder="Enter subject"
-                    />
+        <div className="h-full w-full px-6 py-10">
+            <div className="mx-auto max-w-2xl">
+                <div className="mb-6">
+                    <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Admin</p>
+                    <h2 className="mt-2 text-2xl font-semibold text-slate-900">Send a message</h2>
+                    <p className="mt-1 text-sm text-slate-500">
+                        Write a clear update for the user and track delivery status.
+                    </p>
                 </div>
-                <div>
-                    <label className="block text-sm font-medium">Message Body</label>
-                    <textarea
-                        {...register("message", { required: true })}
-                        className="w-full border border-gray-300 rounded px-3 py-2 h-32 resize-none focus:outline-none focus:ring focus:ring-blue-200"
-                        placeholder="Type your message here"
-                    />
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_40px_rgba(15,23,42,0.08)]">
+                    <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p className="text-sm font-semibold text-slate-700">Compose</p>
+                            <p className="text-xs text-slate-500">Recipient ID: {id || "Unknown"}</p>
+                        </div>
+                        <div className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">
+                            Secure delivery
+                        </div>
+                    </div>
+
+                    {success && (
+                        <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+                            Message sent successfully.
+                        </div>
+                    )}
+
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                        <div>
+                            <label className="text-sm font-medium text-slate-700">Subject</label>
+                            <input
+                                {...register("subject", { required: true })}
+                                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:bg-white"
+                                placeholder="Enter subject"
+                            />
+                        </div>
+                        <div>
+                            <label className="text-sm font-medium text-slate-700">Message body</label>
+                            <textarea
+                                {...register("message", { required: true })}
+                                className="mt-2 h-40 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:bg-white"
+                                placeholder="Type your message here"
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            className="w-full rounded-full bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+                            disabled={mutation.isLoading}
+                        >
+                            {mutation.isLoading ? "Sending..." : "Send message"}
+                        </button>
+                    </form>
                 </div>
-                <button
-                    type="submit"
-                    className="w-full bg-blue-600 text-white py-2 px-4 rounded  transition"
-                    disabled={mutation.isLoading}
-                >
-                    {mutation.isLoading ? "Sending..." : "Send Message"}
-                </button>
-            </form>
+            </div>
         </div>
     );
 };
